@@ -35,13 +35,15 @@
         </div>
       </div>
 
-      <!-- 中央：極簡精準線條哈士奇 SVG + 標註引線 -->
+      <!-- Lupa 側面圖與標註引線 -->
       <div class="blueprint-stage">
         <svg
           viewBox="0 0 800 620"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           class="husky-svg"
+          role="img"
+          aria-label="哈士奇 Lupa 側面構造與六個部位標註"
         >
           <defs>
             <!-- 科技藍圖背景格線 -->
@@ -59,12 +61,6 @@
                 class="grid-line"
               />
             </pattern>
-
-            <!-- 柔和光暈濾鏡 -->
-            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
           </defs>
 
           <!-- 背景座標網格與測量尺規 -->
@@ -81,115 +77,31 @@
           <text x="95" y="550" class="blueprint-label">AXIS: LATERAL PROFILE // SCALE 1:10</text>
           <text x="585" y="550" class="blueprint-label">MODEL: HUSKY-2025-LUPA</text>
 
-          <!-- ==================== 哈士奇極簡側面精準輪廓 ==================== -->
+          <g class="hud">
+            <path d="M42 78V42H78 M722 42H758V78 M42 542V578H78 M722 578H758V542" />
+            <circle cx="400" cy="310" r="238" stroke-dasharray="2 12" opacity=".4" />
+            <circle class="scan" cx="400" cy="310" r="246" stroke-dasharray="126 646.83" />
+            <path d="M400 51v23 M400 546v23 M144 310h22 M634 310h22" />
+          </g>
           <g class="husky-figure">
-            <!-- 後側陰影腳（右後腿 & 右前腿，營造立體景深） -->
-            <path
-              d="M 520 355 L 542 425 L 526 512 L 502 528 L 485 528 L 492 512 L 508 428 L 485 365"
-              class="husky-limb-back"
-            />
-            <path
-              d="M 278 368 L 288 445 L 285 512 L 265 528 L 248 528 L 255 512 L 260 445 L 248 375"
-              class="husky-limb-back"
-            />
+            <g opacity=".65">
+              <path d="M170 151Q159 119 170 83Q176 72 207 128" />
+              <path d="M230 366Q226 423 202 486Q199 497 186 501C167 505 165 524 177 525H212Q224 525 227 506L253 435L255 428 M180 524Q179 517 185 513" />
+              <path d="M468 351Q476 384 505 416Q510 427 482 492L467 500Q449 505 454 524H496Q507 519 509 500L537 429L539 421 M466 524Q464 515 471 512" />
+            </g>
 
-            <!-- 主體輪廓：從鼻尖 -> 額段(Stop) -> 立耳 -> 頸背厚毛 -> 背線 -> 鐮刀狀蓬鬆大尾 -> 臀腿 -> 腹部上收 -> 深胸 -> 前肢 -> 下顎 -->
-            <path
-              d="
-                M 118 202
-                C 115 196, 120 190, 128 190
-                L 168 184
-                C 178 182, 185 168, 196 156
-                L 214 148
-                L 222 86
-                C 224 78, 232 78, 236 85
-                L 262 138
-                C 278 148, 295 168, 314 196
-                C 332 220, 355 236, 392 238
-                L 525 238
-                C 555 238, 578 242, 598 250
-                C 618 210, 642 152, 622 108
-                C 665 112, 706 155, 704 218
-                C 702 272, 668 315, 616 302
-                C 618 332, 605 368, 582 402
-                L 596 435
-                L 572 514
-                L 548 528
-                L 526 528
-                L 535 512
-                L 556 438
-                L 526 402
-                C 510 385, 498 362, 488 345
-                C 442 342, 398 362, 342 372
-                C 320 375, 304 374, 292 370
-                L 292 448
-                L 286 514
-                L 266 528
-                L 244 528
-                L 252 512
-                L 258 448
-                L 248 362
-                C 218 344, 198 312, 195 275
-                C 192 252, 196 234, 186 226
-                L 134 222
-                C 122 220, 118 210, 118 202
-                Z
-              "
-              class="husky-body-main"
-            />
-
-            <!-- 第二隻立耳（遠端左耳，增加立體感） -->
-            <path
-              d="M 204 148 L 204 94 C 205 86, 212 86, 216 92 L 222 115"
-              class="husky-ear-back"
-            />
-            <!-- 耳廓內側幾何折線 -->
-            <path
-              d="M 228 98 L 223 142 L 252 138 Z"
-              class="husky-inner-detail"
-            />
-
-            <!-- 哈士奇經典臉部面具線與「假眉毛」標記 -->
-            <path
-              d="M 192 170 C 206 164, 218 168, 224 178 C 216 192, 202 206, 186 226"
-              class="husky-mask-line"
-            />
-            <!-- 招牌假眉毛 (Fake Eyebrow) -->
-            <path
-              d="M 186 166 Q 196 159 207 165"
-              class="husky-eyebrow"
-            />
-            <!-- 杏仁形銳利雙眼 -->
-            <polygon
-              points="186,175 201,172 197,180"
-              class="husky-eye"
-            />
-            <!-- 鼻頭 -->
-            <polygon
-              points="118,200 128,190 130,202"
-              class="husky-nose"
-            />
-            <!-- 嘴角微笑線 -->
-            <path
-              d="M 126 212 L 166 210 C 174 210, 180 206, 184 202"
-              class="husky-mouth"
-            />
-
-            <!-- 頸部蓬鬆圍脖毛流折線 (Neck Ruff) -->
-            <path
-              d="M 255 162 L 242 208 L 266 202 L 252 252 L 282 244 L 268 292"
-              class="husky-fur-line"
-            />
-            <!-- 胸前與肩胛肌肉結構幾何線 -->
-            <path
-              d="M 248 362 C 266 335, 282 302, 286 268"
-              class="husky-structure-line"
-            />
-            <!-- 雙色尾巴分界毛流線 -->
-            <path
-              d="M 610 258 C 645 215, 658 168, 632 118"
-              class="husky-tail-marking"
-            />
+            <!-- 鐮刀尾 -->
+            <path d="M592 232C643 202 638 140 586 146L601 136Q577 133 550 152C570 98 642 81 683 131L681 116Q709 144 707 187L716 170Q720 209 697 238L710 231Q680 287 620 290" />
+            <path class="detail" d="M602 136Q645 121 665 164L665 146Q690 197 643 238L661 231Q642 252 610 258 M660 124Q681 132 688 160 M590 122Q608 111 628 113" />
+            <path d="M108 191Q121 184 155 175C168 170 158 142 209 127Q209 95 232 71C245 59 268 113 264 140Q293 154 317 188L316 176Q339 205 383 210C468 218 547 180 598 238Q634 277 613 345L610 333Q603 364 591 382L590 369Q576 396 609 425Q617 433 612 447L598 495Q598 528 581 528H538C525 526 531 505 550 503Q566 502 570 443C527 407 493 405 472 350C425 356 363 399 302 382Q291 422 292 480Q302 525 282 528H239C225 523 234 503 251 501Q266 499 249 380Q209 355 196 309L193 322Q177 292 184 263L176 271L184 240Q172 242 156 242 M133 236Q125 233 121 223Q106 217 108 191" />
+            <g class="detail">
+              <path d="M578 388Q533 378 516 343L521 360Q495 332 495 294 M459 315Q429 329 386 328L399 322Q333 333 301 292L303 306Q268 277 258 238L257 258Q243 227 253 202L242 213L250 186Q224 201 196 191" />
+              <path d="M268 164L292 193L288 180L310 209 M323 230Q355 247 397 239 M521 269Q555 278 562 318 M201 277Q203 297 217 309L214 296Q232 321 251 326 M188 240Q209 232 229 211Q218 243 193 256" />
+              <path d="M220 133Q221 111 235 88Q250 109 253 144L243 134L245 146 M175 163Q176 147 193 138 M144 204h1 M155 208h1 M158 200h1 M146 231L145 239" />
+            </g>
+            <path d="M181 160Q193 147 208 157 M180 179Q191 157 213 168Q203 188 180 179 M189 169Q186 184 198 180Q204 177 201 166 M111 206Q129 201 128 184 M115 195L120 194 M117 210Q124 225 162 222Q189 218 205 204 M135 223C128 256 157 261 163 222" />
+            <circle cx="193" cy="173" r="2" />
+            <path d="M249 380L248 359 M302 382Q313 345 302 323 M472 350Q463 325 478 297 M246 527Q244 519 251 515 M260 527Q259 520 265 516 M544 527Q544 519 550 516 M557 527Q558 519 563 517" />
           </g>
 
           <!-- ==================== 標註引線 (Leader Lines) 與定位錨點 ==================== -->
@@ -279,21 +191,21 @@ const leftSpecs: SpecCallout[] = [
     desc: "自幼長出的招牌雙弧線假眉毛（亦稱黑眼圈），搭配無辜眼神可在闖禍後瞬間瓦解人類 80% 的怒氣值。",
     metric: "公關防禦力：MAX 級豁免光環",
     targetX: 196,
-    targetY: 168,
+    targetY: 150,
     endX: 20,
     endY: 295,
-    points: "196,168 115,295 20,295",
+    points: "196,150 104,150 65,295 20,295",
   },
   {
     id: "03",
     title: "液壓級精密粉碎咬合顎",
     desc: "專為拆解拖鞋、書籍、浴廁掛鏡與羽毛球而生，同時內建挑食雷達，遇普通乾飼料會自動拒絕開啟。",
     metric: "最大咬合對象：全新未拆封監視器",
-    targetX: 145,
-    targetY: 212,
+    targetX: 173,
+    targetY: 229,
     endX: 20,
     endY: 480,
-    points: "145,212 95,480 20,480",
+    points: "173,229 95,480 20,480",
   },
 ];
 
@@ -511,70 +423,29 @@ const allSpecs = computed(() => [...leftSpecs, ...rightSpecs]);
           letter-spacing: 0.08em;
         }
 
-        /* 哈士奇本體線條樣式 */
+        .hud {
+          stroke: var(--ui-primary);
+          stroke-width: 1.6;
+          opacity: 0.65;
+
+          .scan {
+            filter: drop-shadow(0 0 5px var(--ui-primary));
+
+            @media (prefers-reduced-motion: no-preference) {
+              animation: profile-scan 14s linear infinite;
+            }
+          }
+        }
+
         .husky-figure {
-          .husky-limb-back {
-            fill: color-mix(in srgb, var(--ui-text-muted) 12%, transparent);
-            stroke: var(--ui-text-muted);
-            stroke-width: 2;
-            stroke-linejoin: round;
-            stroke-linecap: round;
-          }
+          stroke: var(--ui-text-highlighted);
+          stroke-width: 2.8;
+          stroke-linejoin: round;
+          stroke-linecap: round;
 
-          .husky-ear-back {
-            fill: color-mix(in srgb, var(--ui-text-muted) 15%, transparent);
-            stroke: var(--ui-text-muted);
-            stroke-width: 2.2;
-            stroke-linejoin: round;
-          }
-
-          .husky-body-main {
-            fill: color-mix(in srgb, var(--ui-bg-elevated) 85%, transparent);
-            stroke: var(--ui-text-highlighted);
-            stroke-width: 3;
-            stroke-linejoin: round;
-            stroke-linecap: round;
-          }
-
-          .husky-inner-detail {
-            fill: color-mix(in srgb, var(--ui-primary) 15%, transparent);
-            stroke: var(--ui-text-muted);
-            stroke-width: 1.8;
-            stroke-linejoin: round;
-          }
-
-          .husky-mask-line,
-          .husky-fur-line,
-          .husky-structure-line,
-          .husky-tail-marking {
-            fill: none;
-            stroke: var(--ui-text-muted);
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            stroke-dasharray: 2 0;
-          }
-
-          .husky-eyebrow {
-            fill: none;
-            stroke: var(--ui-primary);
-            stroke-width: 3.2;
-            stroke-linecap: round;
-          }
-
-          .husky-eye {
-            fill: var(--ui-primary);
-          }
-
-          .husky-nose {
-            fill: var(--ui-text-highlighted);
-          }
-
-          .husky-mouth {
-            fill: none;
-            stroke: var(--ui-text-highlighted);
-            stroke-width: 2;
-            stroke-linecap: round;
+          .detail {
+            stroke-width: 1.65;
+            opacity: 0.78;
           }
         }
 
@@ -606,6 +477,7 @@ const allSpecs = computed(() => [...leftSpecs, ...rightSpecs]);
 
           .hotspot-group {
             cursor: pointer;
+            filter: drop-shadow(0 0 4px var(--ui-primary));
 
             .hotspot-pulse {
               fill: color-mix(in srgb, var(--ui-primary) 22%, transparent);
@@ -636,6 +508,12 @@ const allSpecs = computed(() => [...leftSpecs, ...rightSpecs]);
         }
       }
     }
+  }
+}
+
+@keyframes profile-scan {
+  to {
+    stroke-dashoffset: -772.83;
   }
 }
 </style>
