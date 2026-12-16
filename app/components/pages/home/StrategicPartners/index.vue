@@ -21,6 +21,23 @@
             role="img"
             aria-label="奔跑中的標準貴賓犬"
           >
+            <defs>
+              <g id="partner-hud">
+                <path d="M8 36V10H34 M286 10H312V36 M8 184V210H34 M286 210H312V184" />
+                <path opacity=".5" d="M67 72A100 100 0 0 1 160 10 M253 148A100 100 0 0 1 160 210 M4 110H18 M302 110H316" />
+                <circle cx="160" cy="110" r="97" stroke-dasharray="1 7" opacity=".32" />
+              </g>
+              <g id="poodle-front">
+                <path d="M200 140L210 158 M214 137L221 157 M215 179L219 189Q239 194 238 184Q238 179 227 177 M231 190Q232 186 229 184" />
+                <path d="M205 167Q201 158 211 158Q218 151 224 160Q233 160 230 169Q234 177 225 177Q217 183 212 177Q203 177 205 167Z" />
+              </g>
+              <g id="poodle-back">
+                <path d="M111 132Q114 136 109 141L96 158 M132 129Q132 140 109 158 M98 178L100 190Q120 196 120 186Q119 181 110 180L110 178 M113 191Q115 188 111 185" />
+                <path d="M92 168Q88 160 97 158Q103 152 109 158Q119 158 116 167Q121 175 112 177Q106 183 100 178Q89 179 92 168Z" />
+              </g>
+            </defs>
+            <use href="#partner-hud" class="hud" />
+            <circle class="hud scan" cx="160" cy="110" r="101" stroke-dasharray="54 263.3" />
             <g class="speed-lines">
               <line x1="20" y1="95" x2="60" y2="95" />
               <line x1="35" y1="120" x2="70" y2="120" />
@@ -32,47 +49,28 @@
             </g>
 
             <g class="poodle-body">
-              <!-- 後腿（遠側） -->
-              <g class="leg leg-back leg-far">
-                <line x1="118" y1="118" x2="112" y2="176" />
-                <circle cx="112" cy="178" r="8" class="fluff" />
-              </g>
-              <!-- 前腿（遠側） -->
-              <g class="leg leg-front leg-far">
-                <line x1="204" y1="124" x2="210" y2="176" />
-                <circle cx="210" cy="178" r="8" class="fluff" />
-              </g>
-
-              <!-- 尾巴 -->
+              <use href="#poodle-back" class="leg leg-back leg-far" />
+              <use href="#poodle-front" class="leg leg-front leg-far" />
               <g class="tail">
-                <line x1="104" y1="104" x2="86" y2="78" />
-                <circle cx="82" cy="72" r="10" class="fluff" />
+                <path d="M106 96Q91 89 87 78 M80 79Q84 94 99 102" />
+                <path d="M65 66Q56 54 68 48Q71 38 82 43Q94 39 96 51Q106 60 96 68Q97 79 83 78Q70 84 65 66Z" />
+                <path class="detail" d="M69 58Q68 51 75 51Q79 45 85 50 M86 68Q92 69 92 62" />
               </g>
-
-              <!-- 身體：細腰 + 胸前蓬毛 -->
-              <path class="torso" d="M112 102 Q160 94 196 100 L196 126 Q160 122 116 124 Z" />
-              <path class="neck" d="M196 96 L226 58 L246 66 L220 104 Z" />
-              <circle cx="116" cy="112" r="15" class="fluff" />
-              <circle cx="206" cy="110" r="24" class="fluff" />
-
-              <!-- 頭 -->
-              <g class="head">
-                <path d="M248 52 Q270 56 286 64 Q290 72 282 74 L250 74 Z" class="muzzle" />
-                <circle cx="287" cy="66" r="3" class="nose" />
-                <circle cx="240" cy="52" r="18" class="fluff" />
-                <circle cx="252" cy="60" r="2.2" class="eye" />
-                <ellipse cx="234" cy="80" rx="9" ry="15" class="fluff ear" />
+              <path d="M133 92Q149 95 167 89 M143 119Q151 118 166 125" />
+              <use href="#poodle-front" class="leg leg-front leg-near" />
+              <use href="#poodle-back" class="leg leg-back leg-near" />
+              <g>
+                <path d="M94 114Q88 101 102 97Q107 85 120 90Q132 85 138 98Q150 102 144 114Q150 124 137 127Q134 137 119 132Q108 139 101 128Q86 126 94 114Z" />
+                <path d="M183 75Q164 76 166 94Q150 105 164 119Q162 133 179 134Q184 147 200 140Q215 148 222 133Q239 132 236 116Q250 109 241 94Q249 88 244 78" />
+                <path d="M265 47Q268 52 277 52L291 53 M298 62Q297 70 283 71 M265 78Q253 82 238 74" />
+                <path d="M217 58Q202 57 206 43Q199 31 213 27Q214 14 228 17Q237 6 248 15Q262 10 266 23Q282 25 276 39Q278 50 262 46Q251 54 243 45Q234 55 226 50Z" />
               </g>
-
-              <!-- 前腿（近側） -->
-              <g class="leg leg-front leg-near">
-                <line x1="204" y1="124" x2="210" y2="176" />
-                <circle cx="210" cy="178" r="8" class="fluff" />
-              </g>
-              <!-- 後腿（近側） -->
-              <g class="leg leg-back leg-near">
-                <line x1="118" y1="118" x2="112" y2="176" />
-                <circle cx="112" cy="178" r="8" class="fluff" />
+              <path d="M292 61Q284 51 299 52Q307 55 297 62Z M253 66Q266 74 286 69L281 73 M265 71C263 92 285 88 280 71" />
+              <path d="M249 54Q257 48 263 55Q257 62 249 54Z M255 52Q253 60 260 56" />
+              <path class="detail" d="M216 38Q214 31 223 31Q223 22 233 24Q238 18 244 23 M101 111Q102 102 110 103Q113 95 121 99 M181 110Q176 102 186 98 M216 114Q226 114 225 105 M195 126Q199 131 205 125 M121 121Q132 122 133 112 M273 72L273 78" />
+              <g class="ear">
+                <path d="M241 49Q226 45 214 56Q187 56 185 67Q168 73 180 85Q178 98 193 96Q204 108 214 96Q229 101 231 86Q246 82 241 49Z" />
+                <path class="detail" d="M231 54Q219 49 216 61Q202 59 200 70Q191 69 190 79 M213 82Q222 83 222 74" />
               </g>
             </g>
           </svg>
@@ -89,66 +87,53 @@
         </div>
       </div>
 
-      <!-- 黃金獵犬：臉部特寫流口水 -->
+      <!-- 黃金獵犬：抬頭看肉乾 -->
       <div class="partner-card">
         <div class="stage">
           <svg
             class="golden"
-            viewBox="0 0 260 240"
+            viewBox="0 0 320 220"
             role="img"
-            aria-label="流著口水的黃金獵犬"
+            aria-label="微笑吐舌、抬眼看肉乾的黃金獵犬"
           >
-            <!-- 耳朵 -->
-            <path
-              class="ear ear-left"
-              d="M80 66 C52 70 34 104 40 144 C44 164 64 164 70 146 C74 126 72 100 80 66 Z"
-            />
-            <path
-              class="ear ear-right"
-              d="M180 66 C208 70 226 104 220 144 C216 164 196 164 190 146 C186 126 188 100 180 66 Z"
-            />
-
-            <!-- 頭 -->
-            <path
-              class="face"
-              d="M130 40 C180 40 200 76 200 118 C200 162 172 196 130 196 C88 196 60 162 60 118 C60 76 80 40 130 40 Z"
-            />
-
-            <!-- 眉毛 -->
-            <path class="brow" d="M96 94 Q105 88 114 93" />
-            <path class="brow" d="M146 93 Q155 88 164 94" />
-
-            <!-- 眼睛 -->
-            <g class="eyes">
-              <ellipse cx="106" cy="110" rx="5" ry="6" class="eye" />
-              <ellipse cx="154" cy="110" rx="5" ry="6" class="eye" />
-            </g>
-
-            <!-- 鼻子與嘴 -->
-            <path class="nose" d="M117 136 Q130 128 143 136 Q141 148 130 151 Q119 148 117 136 Z" />
-            <path class="mouth" d="M130 151 L130 159 M106 152 Q117 168 130 159 Q143 168 154 152" />
-
-            <!-- 舌頭（喘氣） -->
-            <g class="tongue">
-              <path d="M119 161 Q117 190 130 194 Q143 190 141 161 Q130 166 119 161 Z" />
-              <line x1="130" y1="167" x2="130" y2="183" />
-            </g>
-
-            <!-- 口水 -->
-            <g class="drool drool-main" transform="translate(136 191)">
-              <line class="strand" x1="0" y1="0" x2="0" y2="10" />
-              <path class="drop" d="M0 4 C3 9 5 12 5 15 A5 5 0 0 1 -5 15 C-5 12 -3 9 0 4 Z" />
-            </g>
-            <g class="drool drool-side" transform="translate(107 156)">
-              <line class="strand" x1="0" y1="0" x2="0" y2="8" />
-              <path class="drop" d="M0 3 C2.4 7 4 9.5 4 12 A4 4 0 0 1 -4 12 C-4 9.5 -2.4 7 0 3 Z" />
+            <use href="#partner-hud" class="hud" />
+            <circle class="hud scan" cx="160" cy="110" r="101" stroke-dasharray="54 263.3" />
+            <g class="retriever" transform="translate(15 -4) rotate(-12 147 103)">
+              <!-- 頭頂、遠側耳與鼻樑 -->
+              <path d="M78 55C94 30 121 24 144 28C172 27 188 43 193 61Q201 69 198 82L218 100 M185 47Q213 53 211 92" />
+              <path class="detail" d="M99 46Q112 36 132 35 M143 35Q156 35 164 41 M201 64Q205 70 205 81 M157 57Q163 64 161 73" />
+              <!-- 近側垂耳 -->
+              <path d="M104 60C89 40 67 51 61 73C55 94 37 110 48 138Q48 129 52 126C52 151 72 163 88 146C102 133 94 103 103 79Q107 68 114 65" />
+              <path class="detail" d="M90 57Q76 55 69 76C65 90 53 100 54 115 M82 75C80 96 60 109 65 132 M89 99C86 114 92 131 77 141 M74 115Q69 123 72 131" />
+              <!-- 眉弓與眼瞼 -->
+              <path d="M116 71Q127 59 142 67 M172 65Q181 57 190 65" />
+              <g class="eye">
+                <path d="M118 84Q131 69 144 86Q133 95 118 84Z M127 79A6.5 6.5 0 1 0 139 80" />
+                <circle cx="136" cy="81.5" r="1.6" />
+              </g>
+              <g class="eye">
+                <path d="M174 81Q182 67 192 78Q184 89 174 81Z M180 75A5.3 5.3 0 1 0 190 77" />
+                <circle cx="187" cy="77" r="1.3" />
+              </g>
+              <path class="detail" d="M120 91Q128 97 137 94 M109 86L115 83 M151 103Q160 91 177 91 M174 86L178 90" />
+              <!-- 寬口吻與笑線 -->
+              <path d="M190 105C190 96 219 95 223 103Q226 113 210 121Q194 119 190 105Z M210 121L210 128C192 147 158 145 132 123Q127 119 123 124 M210 128Q222 124 220 113" />
+              <path class="detail" d="M196 107Q202 105 205 112Q200 108 197 110 M220 105Q216 105 215 111 M198 102Q204 100 211 101 M167 118h.5 M176 114h.5 M180 123h.5 M188 119h.5 M147 132Q151 122 158 119" />
+              <path d="M130 122Q145 155 173 161 M201 150Q209 142 210 128 M106 116Q114 134 134 142Q146 165 169 167" />
+              <g class="tongue">
+                <path d="M163 139Q169 144 171 154C176 178 207 172 201 145L198 136" />
+                <path class="detail" d="M182 143Q186 149 186 157" />
+              </g>
+              <!-- 頸胸飾毛 -->
+              <path d="M63 152Q58 167 38 177Q51 177 58 173Q51 185 39 190 M87 147Q78 164 67 167Q76 167 83 163Q79 182 61 192 M199 163Q195 178 201 191Q190 185 187 180Q186 199 169 208 M161 181Q160 200 142 212Q145 204 144 198Q132 209 119 209Q123 205 126 198Q106 201 94 186" />
+              <path class="detail" d="M101 138C105 150 99 168 89 177 M112 148Q114 173 138 186Q131 187 125 184Q130 193 140 195 M99 164Q100 175 109 181 M146 169Q152 177 156 177 M175 177Q175 188 168 194" />
             </g>
 
             <!-- 嚮往的肉乾 -->
             <g class="thought">
-              <circle cx="206" cy="46" r="3" />
-              <circle cx="216" cy="34" r="4.5" />
-              <rect x="222" y="6" width="30" height="16" rx="5" />
+              <g transform="translate(30 23) rotate(-24 235 17)">
+                <path d="M219 11Q232 13 248 9L253 21Q235 25 220 23Z M225 15H236M232 19L246 17 M212 7L208 2 M219 4V-2 M257 14L262 12" />
+              </g>
             </g>
           </svg>
         </div>
@@ -302,30 +287,32 @@
     }
   }
 
-  /* ---------- 標準貴賓：跑步 ---------- */
-  .poodle {
+  .poodle,
+  .golden {
     fill: none;
     stroke: var(--ui-text-highlighted);
-    stroke-width: 2.5;
+    stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
 
-    .fluff {
-      fill: var(--ui-bg);
+    .detail {
+      stroke-width: 1.1;
+      opacity: 0.78;
     }
 
-    .torso,
-    .neck,
-    .muzzle {
-      fill: var(--ui-bg);
+    .hud {
+      stroke: var(--ui-primary);
+      stroke-width: 1;
+      opacity: 0.65;
     }
 
-    .nose,
-    .eye {
-      fill: var(--ui-text-highlighted);
-      stroke: none;
+    .scan {
+      filter: drop-shadow(0 0 3px var(--ui-primary));
+      animation: scan-orbit 10s linear infinite;
     }
+  }
 
+  .poodle {
     .ground line {
       stroke: var(--ui-border);
       stroke-dasharray: 14 10;
@@ -334,7 +321,7 @@
 
     .speed-lines line {
       stroke: var(--ui-primary);
-      stroke-width: 2;
+      stroke-width: 1.2;
       animation: speed-line 0.6s linear infinite;
 
       &:nth-child(2) {
@@ -352,22 +339,19 @@
 
     .leg {
       transform-box: view-box;
+      animation: leg-swing 0.5s ease-in-out infinite;
     }
 
     .leg-front {
-      transform-origin: 204px 124px;
+      transform-origin: 207px 139px;
     }
 
     .leg-back {
-      transform-origin: 118px 118px;
+      transform-origin: 120px 131px;
     }
 
     .leg-far {
-      opacity: 0.45;
-    }
-
-    .leg {
-      animation: leg-swing 0.5s ease-in-out infinite;
+      opacity: 0.48;
     }
 
     /* 負延遲讓各腿錯開半個週期，形成交替步伐 */
@@ -384,97 +368,28 @@
 
     .ear {
       transform-box: fill-box;
-      transform-origin: 50% 0;
+      transform-origin: 100% 0;
       animation: ear-flap 0.5s ease-in-out infinite;
     }
   }
 
-  /* ---------- 黃金獵犬：流口水 ---------- */
   .golden {
-    fill: none;
-    stroke: var(--ui-text-highlighted);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-
-    .face {
-      fill: var(--ui-bg);
-    }
-
-    .ear {
-      fill: var(--ui-bg);
-      transform-box: fill-box;
-      transform-origin: 50% 0;
-      animation: ear-sway 3s ease-in-out infinite;
-    }
-
-    .ear-right {
-      animation-direction: reverse;
-    }
-
-    .brow {
-      stroke-width: 2;
-    }
-
-    .eyes {
+    .eye {
       transform-box: fill-box;
       transform-origin: 50% 50%;
       animation: blink 4s ease-in-out infinite;
     }
 
-    .eye,
-    .nose {
-      fill: var(--ui-text-highlighted);
-      stroke: none;
-    }
-
     .tongue {
       transform-box: fill-box;
       transform-origin: 50% 0;
-      animation: pant 0.4s ease-in-out infinite alternate;
-
-      path {
-        fill: var(--ui-bg);
-      }
-
-      line {
-        stroke-width: 1.8;
-      }
-    }
-
-    .drool {
-      .strand {
-        stroke: var(--ui-primary);
-        stroke-width: 1.6;
-        transform-box: fill-box;
-        transform-origin: 50% 0;
-        animation: strand-stretch 2.4s ease-in infinite;
-      }
-
-      .drop {
-        fill: var(--ui-bg);
-        stroke: var(--ui-primary);
-        stroke-width: 1.4;
-        animation: drop-fall 2.4s ease-in infinite;
-      }
-    }
-
-    .drool-side {
-      .strand,
-      .drop {
-        animation-delay: 1.1s;
-        animation-duration: 3s;
-      }
+      animation: pant 0.65s ease-in-out infinite alternate;
     }
 
     .thought {
-      stroke: var(--ui-text-dimmed);
-      stroke-width: 1.8;
+      stroke: var(--ui-primary);
+      stroke-width: 1.5;
       animation: thought-float 2.4s ease-in-out infinite;
-
-      rect {
-        fill: var(--ui-bg);
-      }
     }
   }
 
@@ -521,7 +436,7 @@
     transform: rotate(0deg);
   }
   50% {
-    transform: rotate(22deg);
+    transform: rotate(6deg);
   }
 }
 
@@ -545,13 +460,9 @@
   }
 }
 
-@keyframes ear-sway {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(4deg);
+@keyframes scan-orbit {
+  to {
+    stroke-dashoffset: -317.3;
   }
 }
 
@@ -572,37 +483,6 @@
   }
   to {
     transform: scaleY(1.08);
-  }
-}
-
-@keyframes strand-stretch {
-  0% {
-    transform: scaleY(0.3);
-    opacity: 1;
-  }
-  55% {
-    transform: scaleY(1.6);
-    opacity: 1;
-  }
-  60%,
-  100% {
-    transform: scaleY(0.3);
-    opacity: 0.6;
-  }
-}
-
-@keyframes drop-fall {
-  0% {
-    transform: translateY(0) scale(0.6);
-    opacity: 1;
-  }
-  55% {
-    transform: translateY(8px) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(46px) scale(1);
-    opacity: 0;
   }
 }
 
